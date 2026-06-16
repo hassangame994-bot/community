@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجتمع افق البيان</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body{
+    /* خلفية دافئة وناعمة مريحة جداً للقراءة */
+    background: #faf9f6; 
+    color: #2c3e50;
+}
+
+/* الهيدر: أخضر زمردي عميق وفخم مع تدرج ناعم جداً */
+.header{
+    background: linear-gradient(135deg, #064e3b, #0f766e);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+    border-bottom: 4px solid #b9935a; /* شريط سفلي ذهبي أنيق */
+}
+
+.header h1{
+    font-size: 36px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.header p{
+    opacity: 0.85;
+    font-size: 16px;
+}
+
+.container{
+    max-width: 700px;
+    margin: -40px auto 30px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    /* ظلال ناعمة جداً وعميقة لتبدو الحاوية طائرة بشكل احترافي */
+    box-shadow: 0 15px 35px rgba(6, 78, 59, 0.05); 
+    border: 1px solid #f1eeeb;
+}
+
+.form-group{
+    margin-bottom: 24px;
+}
+
+label{
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 15px;
+}
+
+input,
+textarea{
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    outline: none;
+    background: #fcfbfa;
+    color: #2c3e50;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+/* تأثير التركيز (Focus) بالأخضر الزمردي */
+input:focus,
+textarea:focus {
+    border-color: #059669;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+}
+
+textarea{
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* الزر: ذهبي إسلامي عريق ومتناسق بالكامل */
+button{
+    width: 100%;
+    background: #b9935a; 
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(185, 147, 90, 0.2);
+}
+
+button:hover{
+    background: #9d7a46; /* درجة أغمق قليلاً عند التمرير */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(185, 147, 90, 0.3);
+}
+
+/* ======================================= */
+/* ستايل بطاقة الاقتراحات الإسلامية الفخمة  */
+/* ======================================= */
+.suggestion-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 700px;
+    /* حافة جانبية خضراء زمردية */
+    border-right: 5px solid #059669; 
+    box-shadow: 0 5px 20px rgba(6, 78, 59, 0.03);
+    border-top: 1px solid #f8f6f4;
+    border-left: 1px solid #f8f6f4;
+    border-bottom: 1px solid #f8f6f4;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(6, 78, 59, 0.07);
+}
+
+.suggestion-card h3 {
+    color: #064e3b; /* اسم المستخدم بالأخضر الغامق */
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* أيقونة المستخدم بخلفية خضراء هادئة ومريحة */
+.suggestion-card h3::before {
+    content: "👤";
+    font-size: 15px;
+    background: #ecfdf5;
+    padding: 6px 10px;
+    border-radius: 50%;
+    color: #059669;
+}
+
+.suggestion-card p {
+    color: #4a5568;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+#comments-container {
+    padding: 10px 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="content"></div>
+<div id="comments"></div>
+<script>
+    // جلب الاسم مباشرة لمعرفة حالة تسجيل الدخول
+    let avilable = localStorage.getItem("name") || "";
+
+    async function saveWord(){
+        let word = document.getElementById("word").value;
+
+        let response = await fetch(`/save-word?word=${encodeURIComponent(word)}`);
+        let data = await response.json();
+        
+        // حفظ الاسم في الـ localStorage وإعادة تحميل الصفحة لتحديث الواجهة
+        localStorage.setItem("name", word);
+        window.location.reload();
+    }
+
+    window.onload = function(){
+        if(avilable === ""){
+            document.getElementById("content").innerHTML=`
+            <div class="header">
+                <h1>تسجيل دخول</h1>
+            </div>
+            <div class="container">
+                <div class="form-group">
+                    <label>الاسم:</label>
+                    <input id="word" type="text">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني:</label>
+                    <input type="email">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور:</label>
+                    <input type="password">
+                </div>
+                <button onclick="saveWord()">حفظ</button>
+            </div>`;
+        }
+        else{
+            document.getElementById("content").innerHTML=`
+            <div class="header">
+                <h1>مجتمعنا</h1>
+                <p>شاركنا أفكارك وملاحظاتك لتطوير المنصة</p>
+            </div>
+            <div class="container">
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="my-name" value="${avilable}">
+                </div>
+                <div class="form-group">
+                    <label>الاقتراح أو الملاحظة</label>
+                    <textarea id="comment-content"></textarea>
+                </div>
+                <button onclick="comment()">إرسال الاقتراح</button>
+            </div>`
+        async function we(){
+                        let response = await fetch(`/save2-word`);
+                        let data = await response.json();
+                        console.log(data)
+                        
+                        // ◄ تفريغ مكان التعليقات أولاً
+                        document.getElementById("comments").innerHTML = ""; 
+                        
+                        for(let i = 0;i<data.comments.length;i++){
+                            let a;
+                            a = data.comments[i].split("-")
+                            
+                            // ◄ استخدام += بدلاً من = حتى لا تختفي التعليقات السابقة
+                            document.getElementById("comments").innerHTML += 
+                            `
+                                        <div class="suggestion-card">
+                                            <h3>${a[0]}</h3>
+                                            <p>
+                                                ${a[1]}
+                                            </p>
+                                        </div>
+                            `
+                        }
+                    }
+            we()
+
+
+        }
+    }
+
+async function comment(){
+        let comment = document.getElementById("comment-content").value;
+        let user_name = document.getElementById("my-name").value;
+        
+        let response = await fetch(`/save2-word?comment=${encodeURIComponent(comment)}&user_name=${encodeURIComponent(user_name)}`);
+        let data = await response.json();
+        console.log(data);
+        
+        document.getElementById("comment-content").value = "";
+        alert("تم إرسال اقتراحك بنجاح!");
+        
+        // ◄ تفريغ مكان التعليقات أولاً
+        document.getElementById("comments").innerHTML = ""; 
+
+        for(let i = 0;i<data.comments.length;i++){
+            let a;
+            a = data.comments[i].split("-")
+            
+            // ◄ استخدام += بدلاً من = هنا أيضاً
+            document.getElementById("comments").innerHTML += 
+            `
+                        <div class="suggestion-card">
+                            <h3>${a[0]}</h3>
+                            <p>
+                                ${a[1]}
+                            </p>
+                        </div>
+            `
+        }
+    }
+</script>
+
+</body>
+</html>
